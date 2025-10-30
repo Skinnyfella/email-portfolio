@@ -5,9 +5,9 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'Ayanfe David - Email Marketing Portfolio',
+  description: 'Klaviyo Email Strategist for ecommerce brands. Building high-conversion email ecosystems that drive predictable revenue and sustainable customer growth.',
+  generator: 'Next.js',
 }
 
 export default function RootLayout({

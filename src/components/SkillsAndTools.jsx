@@ -56,7 +56,7 @@ const SkillsAndTools = () => {
             <h3 className="text-2xl font-semibold text-card-foreground mb-4">Specialized Expertise</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
               <div>
-                <div className="text-3xl font-bold text-primary mb-2">5+</div>
+                <div className="text-3xl font-bold text-primary mb-2">1+</div>
                 <div className="text-muted-foreground">Years Experience</div>
               </div>
               <div>

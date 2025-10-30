@@ -1,9 +1,14 @@
+'use client'
+
+import { useState } from 'react'
+
 const EmailDesignShowcase = () => {
+  const [selectedDesign, setSelectedDesign] = useState(null)
+
   const emailDesigns = [
     {
-      title: "E-commerce Welcome Series",
+      title: "Welcome Email Redesign for Revibed Drinks",
       description: "Multi-email onboarding sequence with brand storytelling and product education",
-      category: "Welcome Series",
       metrics: [
         { value: "58%", label: "Open Rate" },
         { value: "24%", label: "Click Rate" },
@@ -12,9 +17,8 @@ const EmailDesignShowcase = () => {
       preview: "/ecommerce-welcome-email-design.jpg",
     },
     {
-      title: "SaaS Product Update",
-      description: "Feature announcement email with clear CTA and visual hierarchy",
-      category: "Product Updates",
+      title: "Campaign Email for Pooch & Mutt",
+      description: "Strategic campaign email designed to drive engagement and sales for pet nutrition brand",
       metrics: [
         { value: "45%", label: "Open Rate" },
         { value: "18%", label: "Click Rate" },
@@ -23,9 +27,8 @@ const EmailDesignShowcase = () => {
       preview: "/saas-product-update-email.jpg",
     },
     {
-      title: "Promotional Campaign",
-      description: "Limited-time offer email with urgency tactics and mobile optimization",
-      category: "Promotions",
+      title: "Product Campaign Email for Farmed Beauty",
+      description: "Product-focused campaign email showcasing new skincare line with compelling visuals and clear CTAs",
       metrics: [
         { value: "52%", label: "Open Rate" },
         { value: "22%", label: "Click Rate" },
@@ -34,37 +37,14 @@ const EmailDesignShowcase = () => {
       preview: "/promotional-email-design.jpg",
     },
     {
-      title: "Newsletter Template",
-      description: "Content-rich newsletter with curated articles and community engagement",
-      category: "Newsletters",
+      title: "Welcome Email Design for Sync Beauty",
+      description: "Beautifully crafted welcome email introducing new subscribers to the brand's beauty philosophy",
       metrics: [
         { value: "38%", label: "Open Rate" },
         { value: "15%", label: "Click Rate" },
         { value: "5%", label: "Conversion" },
       ],
       preview: "/newsletter-email-template.jpg",
-    },
-    {
-      title: "Re-engagement Campaign",
-      description: "Win-back email with personalization and exclusive offer incentive",
-      category: "Re-engagement",
-      metrics: [
-        { value: "35%", label: "Open Rate" },
-        { value: "14%", label: "Click Rate" },
-        { value: "6%", label: "Conversion" },
-      ],
-      preview: "/reengagement-email-design.jpg",
-    },
-    {
-      title: "Transactional Email",
-      description: "Order confirmation with upsell opportunities and customer support info",
-      category: "Transactional",
-      metrics: [
-        { value: "72%", label: "Open Rate" },
-        { value: "28%", label: "Click Rate" },
-        { value: "9%", label: "Conversion" },
-      ],
-      preview: "/transactional-order-email.jpg",
     },
   ]
 
@@ -83,7 +63,8 @@ const EmailDesignShowcase = () => {
           {emailDesigns.map((design, index) => (
             <div
               key={index}
-              className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 group"
+              className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 group cursor-pointer"
+              onClick={() => setSelectedDesign(design)}
             >
               {/* Email Preview Image */}
               <div className="relative overflow-hidden bg-muted h-48">
@@ -94,6 +75,12 @@ const EmailDesignShowcase = () => {
                 />
                 <div className="absolute top-3 right-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold">
                   {design.category}
+                </div>
+                {/* Click indicator */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                  <div className="bg-white/90 px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="text-sm font-semibold text-gray-900">Click to view full design</span>
+                  </div>
                 </div>
               </div>
 
@@ -130,6 +117,66 @@ const EmailDesignShowcase = () => {
           </div>
         </div>
       </div>
+
+      {/* Modal for Full Design View */}
+      {selectedDesign && (
+        <div 
+          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+          onClick={() => setSelectedDesign(null)}
+        >
+          <div 
+            className="bg-white rounded-lg max-w-4xl max-h-[90vh] overflow-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-start">
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{selectedDesign.title}</h3>
+                <p className="text-gray-600">{selectedDesign.description}</p>
+                <span className="inline-block mt-2 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold">
+                  {selectedDesign.category}
+                </span>
+              </div>
+              <button 
+                onClick={() => setSelectedDesign(null)}
+                className="text-gray-500 hover:text-gray-700 text-2xl font-bold"
+              >
+                ×
+              </button>
+            </div>
+            
+            {/* Modal Body */}
+            <div className="p-6">
+              <div className="mb-6">
+                <img
+                  src={selectedDesign.preview || "/placeholder.svg"}
+                  alt={selectedDesign.title}
+                  className="w-full max-w-2xl mx-auto rounded-lg shadow-lg"
+                />
+              </div>
+              
+              {/* Performance Metrics */}
+              <div className="grid grid-cols-3 gap-6 mb-6">
+                {selectedDesign.metrics.map((metric, metricIndex) => (
+                  <div key={metricIndex} className="text-center bg-gray-50 p-4 rounded-lg">
+                    <div className="text-2xl font-bold text-primary">{metric.value}</div>
+                    <div className="text-sm text-gray-600">{metric.label}</div>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="text-center">
+                <button 
+                  onClick={() => setSelectedDesign(null)}
+                  className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

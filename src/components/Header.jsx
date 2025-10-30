@@ -4,7 +4,7 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
-            <h1 className="text-xl font-bold text-primary">EmailPro</h1>
+            <h1 className="text-xl font-bold text-primary">My Portfolio</h1>
           </div>
           <nav className="hidden md:flex space-x-8">
             <a href="#home" className="text-foreground hover:text-primary transition-colors">
